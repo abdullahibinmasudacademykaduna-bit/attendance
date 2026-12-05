@@ -31,3 +31,4 @@ A simple attendance register that works without internet once it has been opened
 ## Updating the app later
 
 Replace the changed file(s) in the repository, and in `sw.js` change `attendance-v1` to `attendance-v2` (then v3, and so on). Phones pick up the new version the next time they open it online.
+to be sure 
