@@ -1,7 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2e7d4f">
@@ -12,9 +10,9 @@
 <title>Weekly Attendance</title>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;
---bg:#f5f7f3;--card:#fff;--tx:#1c2420;--mu:#68736c;--bd:#dde3db;--ac:#2e7d4f;--P:#2e7d4f;--L:#d99a1e;--A:#c8483b;--S:#c8641a;--T:#2f5f9e;--warn:#b45309}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141a16;--card:#1d2520;--tx:#e7ede9;--mu:#95a39a;--bd:#2d3832;--ac:#4cb072;--P:#3f9b62;--L:#c98f1c;--A:#d65a4d;--S:#d0742e;--T:#4a80c4;--warn:#f59e0b}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#141a16;--card:#1d2520;--tx:#e7ede9;--mu:#95a39a;--bd:#2d3832;--ac:#4cb072;--P:#3f9b62;--L:#c98f1c;--A:#d65a4d;--S:#d0742e;--T:#4a80c4;--warn:#f59e0b}
+--bg:#f5f7f3;--card:#fff;--tx:#1c2420;--mu:#68736c;--bd:#dde3db;--ac:#2e7d4f;--P:#2e7d4f;--L:#d99a1e;--A:#c8483b;--S:#c8641a;--T:#2f5f9e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141a16;--card:#1d2520;--tx:#e7ede9;--mu:#95a39a;--bd:#2d3832;--ac:#4cb072;--P:#3f9b62;--L:#c98f1c;--A:#d65a4d;--S:#d0742e;--T:#4a80c4}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141a16;--card:#1d2520;--tx:#e7ede9;--mu:#95a39a;--bd:#2d3832;--ac:#4cb072;--P:#3f9b62;--L:#c98f1c;--A:#d65a4d;--S:#d0742e;--T:#4a80c4}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -26,8 +24,6 @@ h1{font-size:22px;margin:4px 0 14px}h2{margin:0;font-size:20px}
 .tabs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
 .btn{padding:9px 13px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:inherit;cursor:pointer}
 .btn.pri{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
-.btn.sm{padding:6px 10px;font-size:13px}
-.btn.warn{border-color:var(--warn);color:var(--warn)}
 .nav{display:flex;gap:8px;align-items:center;margin-bottom:12px}
 .nav b{flex:1;text-align:center;font-size:15px}
 .wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
@@ -35,15 +31,14 @@ table{border-collapse:collapse;width:100%}
 .w th,.w td{padding:7px 3px;text-align:center;border-bottom:1px solid var(--bd);font-size:13px}
 .w tr:last-child td{border-bottom:0}
 .w th{color:var(--mu);font-weight:600;font-size:12px}
-.w th:first-child,.w td:first-child{position:sticky;left:0;background:var(--card);text-align:left;padding-left:10px;min-width:108px;max-width:140px;z-index:1}
+.w th:first-child,.w td:first-child{position:sticky;left:0;background:var(--card);text-align:left;padding-left:10px;min-width:108px;max-width:130px;z-index:1}
 .w th.t{color:var(--ac)}
 .dh{background:none;border:0;color:var(--tx);font:700 15px inherit;padding:2px 6px;cursor:pointer}
-.b{display:inline-block;min-width:44px;padding:7px 0;border:0;border-radius:8px;color:#fff;font:700 11px system-ui,sans-serif;cursor:pointer;position:relative}
+.b{display:inline-block;min-width:44px;padding:7px 0;border:0;border-radius:8px;color:#fff;font:700 11px system-ui,sans-serif;cursor:pointer}
 .b.e{background:transparent;color:var(--mu);border:1px dashed var(--bd);font-weight:400}
 .b.P{background:var(--P)}.b.L{background:var(--L)}.b.A{background:var(--A)}.b.S{background:var(--S)}.b.T{background:var(--T)}
-.b.hasn::after{content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.9}
 td.off{color:var(--mu);font-size:11px;background:rgba(128,128,128,.07)}
-.nm{background:none;border:0;color:var(--tx);font:600 14px inherit;text-align:left;cursor:pointer;padding:6px 0;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm{background:none;border:0;color:var(--tx);font:600 14px inherit;text-align:left;cursor:pointer;padding:6px 0}
 .x{background:none;border:0;color:var(--A);font-size:16px;cursor:pointer;padding:4px 6px 4px 0}
 .lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 4px;font-size:13px;color:var(--mu)}
 .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
@@ -61,1050 +56,261 @@ td.off{color:var(--mu);font-size:11px;background:rgba(128,128,128,.07)}
 .cd{font-size:14px;min-height:50px}
 .cd .b{display:block;min-width:0;width:100%;padding:3px 0;font-size:10px;margin-top:2px}
 .cd.o{color:var(--mu)}
-.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}.top h1{margin:0;font-size:20px;flex:1}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}.top h1{margin:0;font-size:20px}
 .home{text-align:center;padding-top:24px}.logo{font-size:52px}.home h1{font-size:26px;margin:8px 0 2px}
 .menu{display:grid;gap:12px;margin-top:24px}
 .mi{display:flex;align-items:center;gap:14px;width:100%;padding:18px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:16px;font:inherit;font-size:17px;font-weight:600;text-align:left;cursor:pointer}
 .mi span{font-size:26px}.mi small{display:block;font-weight:400;font-size:13px;color:var(--mu)}
 .mi.pri{background:var(--ac);border-color:var(--ac);color:#fff}.mi.pri small{color:#e8f5ec}
 .fld{display:block;margin-bottom:14px;font-size:14px;color:var(--mu)}
-.fld input,.fld select,.fld textarea{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
-.fld textarea{min-height:90px;resize:vertical}
+.fld input,.fld select{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
 .danger{color:var(--A)}
-.row{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:20px;background:var(--card);border:1px solid var(--bd);font-size:13px}
-.chip button{background:none;border:0;color:var(--A);cursor:pointer;font-size:14px;padding:0 2px}
-.search{display:flex;gap:8px;margin-bottom:12px}
-.search input{flex:1;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
-.low{color:var(--A);font-weight:700}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1c2420;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;z-index:20;opacity:0;transition:opacity .25s;pointer-events:none}
-.toast.show{opacity:1}
-.bulk{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.bulk button{flex:1;min-width:70px}
-.note-input{width:100%;margin-top:8px;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font:inherit;font-size:14px}
-.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.stat{background:var(--bg);border-radius:10px;padding:10px;text-align:center}
-.stat b{display:block;font-size:20px}
-.stat span{font-size:12px;color:var(--mu)}
-.list-item{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--bd);border-radius:12px;margin-bottom:8px;background:var(--card)}
-.list-item .nm{flex:1}
-.arrow{background:none;border:0;font-size:18px;cursor:pointer;color:var(--mu);padding:4px}
-@media print{.top .btn,.tabs,.nav .btn,.add,#acts,.x,.dh,.search,.bulk,.no-print{display:none!important}body{background:#fff;color:#000}.b{border:1px solid #888;color:#000!important;background:#fff!important}}
-</style>
-</head>
-<body>
-<main>
-<!-- HOME -->
-<section id="home" class="home">
-  <div class="logo">🕌</div>
-  <p class="mu" style="margin:6px 0 0">Assalamu Alaikum · Welcome</p>
-  <h1 id="hs">Attendance</h1>
-  <p class="mu" id="hc"></p>
-  <p class="mu" id="hd"></p>
-  <div class="menu">
-    <button class="mi pri" data-go="attendance"><span>✅</span><div>Mark attendance<small>Take this week’s register</small></div></button>
-    <button class="mi" data-go="reports"><span>📊</span><div>Reports<small>Totals, rates & insights</small></div></button>
-    <button class="mi" data-go="classes"><span>📚</span><div>Classes<small id="clsCount">Manage classes</small></div></button>
-    <button class="mi" data-go="settings"><span>⚙️</span><div>Settings<small>School, theme, backup</small></div></button>
-    <button class="mi" data-go="exit"><span>🚪</span><div>Exit<small>Close the app</small></div></button>
-  </div>
-</section>
-
-<!-- CLASSES -->
-<section id="classes" hidden>
-  <div class="top"><button class="btn" data-go="home">‹ Home</button><h1>Classes</h1></div>
-  <div id="classList"></div>
-  <div class="add" style="margin-top:16px">
-    <input id="newClassName" placeholder="New class name" maxlength="40">
-    <button class="btn pri" id="addClassBtn">Add</button>
-  </div>
-  <p class="mu">Switch class from the home screen or here. Each class has its own students and attendance.</p>
-</section>
-
-<!-- SETTINGS -->
-<section id="set" hidden>
-  <div class="top"><button class="btn" data-go="home">‹ Home</button><h1>Settings</h1></div>
-  
-  <label class="fld">School name<input id="sn" maxlength="60" placeholder="Your school’s name"></label>
-  <label class="fld">Appearance
-    <select id="sth">
-      <option value="auto">Automatic</option>
-      <option value="light">Light</option>
-      <option value="dark">Dark</option>
-    </select>
-  </label>
-
-  <h2 style="font-size:16px;margin:20px 0 8px">Weekend / Off days</h2>
-  <p class="mu" style="margin-bottom:8px">Select which days of the week are normally off</p>
-  <div class="row" id="weekendBox"></div>
-
-  <h2 style="font-size:16px;margin:20px 0 8px">Holidays</h2>
-  <div class="row">
-    <input type="date" id="holDate" style="flex:1;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx)">
-    <button class="btn sm" id="addHol">Add</button>
-  </div>
-  <div id="holList" style="margin-top:8px"></div>
-
-  <h2 style="font-size:16px;margin:24px 0 8px">Data</h2>
-  <div class="row">
-    <button class="btn" id="btnBackup">Backup (JSON)</button>
-    <button class="btn" id="btnRestore">Restore</button>
-    <input type="file" id="restoreFile" accept=".json,application/json" hidden>
-  </div>
-  <div class="row" style="margin-top:8px">
-    <button class="btn" id="btnExportCsv">Export CSV</button>
-  </div>
-  <p class="mu" style="margin-top:12px">Backup saves everything. Restore replaces all current data.</p>
-
-  <button class="btn danger" id="rs" style="margin-top:20px">Delete all data</button>
-</section>
-
-<!-- EXIT -->
-<section id="bye" class="home" hidden>
-  <div class="logo">👋</div>
-  <h1>Thank you</h1>
-  <p class="mu">You can close this tab now. Your attendance is saved on this device.</p>
-  <div class="menu"><button class="mi" data-go="home"><span>↩️</span><div>Open again</div></button></div>
-</section>
-
-<!-- MAIN APP (Attendance + Report) -->
-<section id="app" hidden>
-  <div class="top">
-    <button class="btn" data-go="home">‹ Home</button>
-    <h1 id="ttl">Attendance</h1>
-    <button class="btn sm no-print" id="undoBtn" title="Undo">↺</button>
-  </div>
-  <div class="tabs">
-    <button id="t1" class="on">Week</button>
-    <button id="t2">Report</button>
-  </div>
-
-  <!-- WEEK VIEW -->
-  <div id="v1">
-    <div class="nav">
-      <button class="btn" id="wp" aria-label="Previous week">‹</button>
-      <b id="wl"></b>
-      <button class="btn" id="wn" aria-label="Next week">›</button>
-    </div>
-    <div class="search">
-      <input id="searchQ" placeholder="Search student…" maxlength="40">
-    </div>
-    <div id="wt"></div>
-    <div class="lg">
-      <span><i style="background:var(--P)"></i>Present</span>
-      <span><i style="background:var(--L)"></i>Late</span>
-      <span><i style="background:var(--A)"></i>Absent</span>
-      <span><i style="background:var(--S)"></i>Sick</span>
-      <span><i style="background:var(--T)"></i>Travel</span>
-    </div>
-    <p class="mu">Tap a status to cycle. Tap the day number for bulk actions. Tap a name for details & monthly view.</p>
-    <div id="acts" style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn" id="tw" style="flex:1">This week</button>
-      <button class="btn" id="edit" style="flex:1">Edit list</button>
-    </div>
-    <div class="add" id="addbox" hidden>
-      <input id="nm" placeholder="Child’s name" maxlength="60">
-      <button class="btn pri" id="addb">Add</button>
-    </div>
-    <div id="bulkImportBox" hidden style="margin-top:12px">
-      <label class="fld">Bulk add (one name per line)
-        <textarea id="bulkText" placeholder="Amina Yusuf&#10;Omar Hassan&#10;Fatima Ali"></textarea>
-      </label>
-      <button class="btn pri" id="bulkAddBtn">Add all</button>
-    </div>
-  </div>
-
-  <!-- REPORT VIEW -->
-  <div id="v2" hidden>
-    <div class="row" style="margin-bottom:12px">
-      <label class="fld" style="flex:1;margin:0">From<input type="date" id="rFrom"></label>
-      <label class="fld" style="flex:1;margin:0">To<input type="date" id="rTo"></label>
-    </div>
-    <div class="row">
-      <button class="btn sm" id="rThisMonth">This month</button>
-      <button class="btn sm" id="rAll">All time</button>
-      <button class="btn sm" id="rApply">Apply</button>
-    </div>
-    <div id="reportBody"></div>
-  </div>
-</section>
-
-<!-- MODAL -->
-<div class="ov" id="ov" hidden>
-  <div class="md" id="md"></div>
+.sr{display:flex;gap:8px;margin-bottom:10px}.sr input{flex:1;min-width:0;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
+.row2{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.dmb{display:block;width:100%;margin-bottom:8px;text-align:left;padding:14px}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip2{padding:8px 12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:20px;font:inherit;font-size:13px;cursor:pointer}
+.chip2.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90%;text-align:center}
+.toast.on{opacity:1}
+@media print{.sr,.row2,.top .btn,.tabs,.nav .btn,.add,#acts,.x,.dh{display:none!important}body{background:#fff;color:#000}.b{border:1px solid #888;color:#000!important;background:#fff!important}}
+</style></head>
+<body><main>
+<section id="home" class="home"><div class="logo">🕌</div><p class="mu" style="margin:6px 0 0">Assalamu Alaikum · Welcome</p><h1 id="hs">Attendance</h1><p class="mu" id="hc" style="margin:0"></p><p class="mu" id="hd"></p>
+<div class="menu">
+<button class="mi pri" data-go="attendance"><span>✅</span><div>Mark attendance<small>Take this week’s register</small></div></button>
+<button class="mi" data-go="reports"><span>📊</span><div>Reports<small>Totals and rates for each student</small></div></button>
+<button class="mi" data-go="settings"><span>⚙️</span><div>Settings<small>School name, class, appearance</small></div></button>
+<button class="mi" data-go="exit"><span>🚪</span><div>Exit<small>Close the app</small></div></button>
+</div></section>
+<section id="set" hidden><div class="top"><button class="btn" data-go="home">‹ Home</button><h1>Settings</h1></div>
+<label class="fld">School name<input id="sn" maxlength="60" placeholder="Your school’s name"></label>
+<label class="fld">Class<input id="sc" maxlength="40" placeholder="e.g. Class 3A"></label>
+<label class="fld">Appearance<select id="sth"><option value="auto">Automatic</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<div class="fld">Weekly off days (highlighted days are off)<div class="chips2" id="offd"></div></div>
+<p class="mu">For a single holiday, tap the day number on the attendance screen. Off days and holidays are left out of the rates.</p>
+<div class="fld" style="margin-bottom:0">Backup and export</div>
+<div class="row2"><button class="btn" data-ex="json">Backup (JSON)</button><button class="btn" data-ex="csv">Export CSV</button><button class="btn" id="rsb">Restore backup</button></div>
+<input type="file" id="rf" accept=".json,application/json" hidden>
+<div id="rc" hidden><p class="mu" id="rt"></p><div class="row2"><button class="btn pri" id="ry">Replace my data</button><button class="btn" id="rn">Cancel</button></div></div>
+<p class="mu">Restoring replaces everything currently saved on this device.</p>
+<p class="mu">To add or remove students, open Mark attendance and tap \u201cEdit list\u201d.</p>
+<button class="btn danger" id="rs">Delete all data</button></section>
+<section id="bye" class="home" hidden><div class="logo">👋</div><h1>Thank you</h1><p class="mu">You can close this tab now. Your attendance is saved on this device.</p><div class="menu"><button class="mi" data-go="home"><span>↩️</span><div>Open again</div></button></div></section>
+<section id="app" hidden><div class="top"><button class="btn" data-go="home">‹ Home</button><h1 id="ttl">Attendance</h1></div>
+<div class="tabs"><button id="t1" class="on">Week</button><button id="t2">Report</button></div>
+<div id="v1">
+  <div class="nav"><button class="btn" id="wp" aria-label="Previous week">‹</button><b id="wl"></b><button class="btn" id="wn" aria-label="Next week">›</button></div>
+  <div class="sr"><input id="q" type="search" placeholder="Search students" maxlength="60"><button class="btn" id="az"></button></div>
+  <div id="wt"></div>
+  <div class="lg"><span><i style="background:var(--P)"></i>Present</span><span><i style="background:var(--L)"></i>Late</span><span><i style="background:var(--A)"></i>Absent</span><span><i style="background:var(--S)"></i>Sick</span><span><i style="background:var(--T)"></i>Travel</span></div>
+  <p class="mu">Tap any school day to mark or change it. Tap a day number for options (mark everyone, holiday, clear). Tap a name for the monthly calendar.</p>
+  <div id="acts" style="display:flex;gap:8px"><button class="btn" id="tw" style="flex:1">This week</button><button class="btn" id="edit" style="flex:1">Edit list</button></div>
+  <div class="add" id="addbox" hidden><input id="nm" placeholder="Child’s name" maxlength="60"><button class="btn pri" id="addb">Add</button></div>
 </div>
-
-<!-- TOAST -->
+<div id="v2" hidden></div>
+</section>
+<div class="ov" id="ov2" hidden><div class="md" id="md2"></div></div>
 <div class="toast" id="toast"></div>
+<div class="ov" id="ov" hidden><div class="md" id="md"></div></div>
 </main>
-
 <script>
-/* ===================== DATA & HELPERS ===================== */
-var ORD = ["P","L","A","S","T"];
-var LB  = {P:"PRE", L:"LATE", A:"ABS", S:"SICK", T:"TRV"};
-var DN  = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-var FULL= ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-
-var S = null;
-var editing = false;
-var open = null;          // student id for modal
-var mo = null;            // YYYY-MM for monthly view
-var undoStack = [];
-var MAX_UNDO = 15;
-
-function defaultClass() {
-  return {
-    id: "c" + Date.now(),
-    name: "My Class",
-    kids: [],
-    rec: {}
-  };
+var S={kids:[],rec:{}},editing=false,open=null;
+var ORD=["P","L","A","S","T"],LB={P:"PRE",L:"LATE",A:"ABS",S:"SICK",T:"TRV"},DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+try{var raw=localStorage.getItem("att1");if(raw)S=JSON.parse(raw)}catch(e){}
+S.kids=S.kids||[];S.rec=S.rec||{};S.cfg=S.cfg||{};
+function save(){try{localStorage.setItem("att1",JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function P2(n){return String(n).padStart(2,"0")}
+function iso(d){return d.getFullYear()+"-"+P2(d.getMonth()+1)+"-"+P2(d.getDate())}
+function pd(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function add(s,n){var d=pd(s);d.setDate(d.getDate()+n);return iso(d)}
+function mon(s){var d=pd(s);d.setDate(d.getDate()-((d.getDay()+1)%7));return iso(d)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var today=iso(new Date()),wk=mon(today),mo=today.slice(0,7);
+function cyc(id,d){
+  var r=S.rec[d]=S.rec[d]||{},i=ORD.indexOf(r[id]);
+  if(i===ORD.length-1)delete r[id];else r[id]=ORD[i+1];
+  if(!Object.keys(r).length)delete S.rec[d];
+  save();
 }
-
-function load() {
-  try {
-    var raw = localStorage.getItem("att1");
-    if (raw) {
-      var data = JSON.parse(raw);
-      // Migration from v1
-      if (!data.v || data.v < 2) {
-        var cls = defaultClass();
-        cls.name = (data.cfg && data.cfg.cls) || "My Class";
-        cls.kids = data.kids || [];
-        cls.rec  = data.rec  || {};
-        S = {
-          v: 2,
-          classes: [cls],
-          current: cls.id,
-          cfg: {
-            school: (data.cfg && data.cfg.school) || "",
-            theme: (data.cfg && data.cfg.theme) || "auto",
-            weekend: [4,5],
-            holidays: []
-          }
-        };
-        save();
-      } else {
-        S = data;
-      }
-    }
-  } catch(e){}
-  if (!S) {
-    var c = defaultClass();
-    S = { v:2, classes:[c], current:c.id, cfg:{school:"", theme:"auto", weekend:[4,5], holidays:[]} };
+function cnt(id,pre){var c={P:0,L:0,A:0,S:0,T:0};for(var d in S.rec){if(pre&&d.indexOf(pre)!==0)continue;if(offType(d))continue;var v=S.rec[d][id];if(v)c[v]++}return c}
+function rate(c){var m=c.P+c.L+c.A+c.S;return m?Math.round((c.P+c.L)/m*100):null}
+function cell(id,d){var c=(S.rec[d]||{})[id];return '<button class="b '+(c||"e")+'" data-k="'+id+'" data-d="'+d+'">'+(c?LB[c]:"—")+'</button>'}
+function wrender(){
+  var ow=document.querySelector("#wt .wrap"),sl=ow?ow.scrollLeft:0,sy=window.pageYOffset,fmt={day:"numeric",month:"short"};
+  $("wl").textContent=pd(wk).toLocaleDateString("en",fmt)+" – "+pd(add(wk,6)).toLocaleDateString("en",{day:"numeric",month:"short",year:"numeric"});
+  if(!S.kids.length){$("wt").innerHTML='<div class="empty">No children yet. Tap “Edit list” to add your class.</div>'}
+  else{
+    var h='<div class="wrap"><table class="w"><tr><th>Student</th>',i,d,w,off;
+    for(i=0;i<7;i++){d=add(wk,i);w=pd(d).getDay();off=offType(d)==="off";
+      h+='<th class="'+(d===today?"t":"")+'">'+DN[w]+'<br>'+(off?'<span class="mu">'+pd(d).getDate()+'</span>':'<button class="dh" data-day="'+d+'">'+pd(d).getDate()+'</button>')+'</th>'}
+    h+='</tr>';
+    vis().forEach(function(k){
+      h+='<tr><td>'+(editing?'<button class="x" data-del="'+k.id+'" aria-label="Remove">✕</button>':'')+'<button class="nm" data-open="'+k.id+'">'+esc(k.name)+'</button></td>';
+      for(i=0;i<7;i++){d=add(wk,i);w=pd(d).getDay();off=offType(d);
+        h+=off?'<td class="off">'+(off==="hol"?"holiday":"off")+'</td>':'<td>'+cell(k.id,d)+'</td>'}
+      h+='</tr>'});
+    if(!vis().length)h+='<tr><td colspan="8" class="mu">No student matches.</td></tr>';
+    $("wt").innerHTML=h+'</table></div>';
   }
-  // Safety
-  S.classes = S.classes || [];
-  S.cfg = S.cfg || {school:"", theme:"auto", weekend:[4,5], holidays:[]};
-  if (!S.cfg.weekend) S.cfg.weekend = [4,5];
-  if (!S.cfg.holidays) S.cfg.holidays = [];
-  if (!S.current || !getClass(S.current)) {
-    if (S.classes.length) S.current = S.classes[0].id;
-    else {
-      var nc = defaultClass();
-      S.classes.push(nc);
-      S.current = nc.id;
-    }
+  var nw=document.querySelector("#wt .wrap");if(nw)nw.scrollLeft=sl;window.scrollTo(0,sy);
+  $("az").textContent=S.cfg.sort==="az"?"Sorted A–Z":"Sort A–Z";$("addbox").hidden=!editing;$("edit").textContent=editing?"Done":"Edit list";
+}
+function rrender(){
+  var n=Object.keys(S.rec).filter(function(d){return !offType(d)}).length;
+  if(!S.kids.length||!n){$("v2").innerHTML='<div class="empty">No attendance recorded yet.</div>';return}
+  var h='<p class="mu">'+n+' school day'+(n>1?'s':'')+' recorded</p><div class="wrap"><table class="w"><tr><th>Student</th><th>PRE</th><th>LATE</th><th>ABS</th><th>SICK</th><th>TRV</th><th>Rate</th></tr>';
+  ordered().forEach(function(k){var c=cnt(k.id),r=rate(c);
+    h+='<tr><td>'+esc(k.name)+'</td><td>'+c.P+'</td><td>'+c.L+'</td><td>'+c.A+'</td><td>'+c.S+'</td><td>'+c.T+'</td><td><b>'+(r===null?"–":r+"%")+'</b></td></tr>'});
+  $("v2").innerHTML=h+'</table></div><p class="mu">Rate = present and late out of all marked days. Travel days, off days and holidays are left out.</p><div class="row2"><button class="btn" data-ex="csv">Export CSV</button><button class="btn" data-ex="json">Backup (JSON)</button></div>';
+}
+function mrender(){
+  var st0=$("md").scrollTop,k=S.kids.find(function(x){return x.id===open});
+  if(!k){$("ov").hidden=true;return}
+  var c=cnt(k.id,mo),r=rate(c),y=+mo.slice(0,4),m=+mo.slice(5)-1,first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),i,h;
+  h='<div class="mh"><h2>'+esc(k.name)+'</h2><button class="btn" data-close aria-label="Close">✕</button></div>';
+  h+='<div class="rate">Attendance rate this month<b>'+(r===null?"–":r+"%")+'</b></div>';
+  h+='<div class="nav"><button class="btn" data-mm="-1">‹</button><b>'+new Date(y,m,1).toLocaleDateString("en",{month:"long",year:"numeric"})+'</b><button class="btn" data-mm="1">›</button></div><div class="cal">';
+  DN.forEach(function(x){h+='<div class="h">'+x+'</div>'});
+  for(i=0;i<first;i++)h+='<div></div>';
+  for(i=1;i<=n;i++){var w=(first+i-1)%7,d=iso(new Date(y,m,i));
+    h+=offType(d)?'<div class="cd o">'+i+'<br><small>'+(offType(d)==="hol"?"hol.":"off")+'</small></div>':'<div class="cd">'+i+cell(k.id,d)+'</div>'}
+  $("md").innerHTML=h+'</div><p class="mu">Tap any school day to mark or change it.</p>';$("md").scrollTop=st0;
+}
+function tab(n){$("v1").hidden=n!==1;$("v2").hidden=n!==2;$("t1").className=n===1?"on":"";$("t2").className=n===2?"on":"";if(n===2)rrender()}
+$("t1").onclick=function(){tab(1)};$("t2").onclick=function(){tab(2)};
+$("wp").onclick=function(){wk=add(wk,-7);wrender()};$("wn").onclick=function(){wk=add(wk,7);wrender()};
+$("tw").onclick=function(){wk=mon(today);wrender()};
+$("edit").onclick=function(){editing=!editing;wrender()};
+function addKid(){var n=$("nm").value.trim();if(!n)return;S.kids.push({id:"k"+Date.now()+Math.floor(Math.random()*99),name:n});$("nm").value="";save();wrender();$("nm").focus()}
+$("addb").onclick=addKid;$("nm").onkeydown=function(e){if(e.key==="Enter")addKid()};
+$("wt").onclick=function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.k){cyc(b.dataset.k,b.dataset.d);wrender();return}
+  if(b.dataset.day){dmenu(b.dataset.day);return}
+  if(b.dataset.open){open=b.dataset.open;mo=today.slice(0,7);$("ov").hidden=false;mrender();return}
+  if(b.dataset.del){
+    if(b.dataset.arm){S.kids=S.kids.filter(function(x){return x.id!==b.dataset.del});save();wrender()}
+    else{b.dataset.arm="1";b.textContent="Remove?";b.style.fontSize="13px"}
   }
+};
+$("ov").onclick=function(e){
+  if(e.target===this){this.hidden=true;return}
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.close!==undefined){$("ov").hidden=true;return}
+  if(b.dataset.mm){var y=+mo.slice(0,4),m=+mo.slice(5)-1;mo=iso(new Date(y,m+(+b.dataset.mm),1)).slice(0,7);mrender();return}
+  if(b.dataset.k){cyc(b.dataset.k,b.dataset.d);mrender();wrender()}
+};
+function applyCfg(){
+  var t=S.cfg.theme,r=document.documentElement;
+  if(t==="light"||t==="dark")r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");
+  $("hs").textContent=S.cfg.school||"Attendance";$("hc").textContent=S.cfg.cls||"";$("ttl").textContent=S.cfg.cls||"Attendance";
 }
-
-function save() {
-  try { localStorage.setItem("att1", JSON.stringify(S)); } catch(e){}
-}
-
-function pushUndo() {
-  try {
-    undoStack.push(JSON.stringify(S));
-    if (undoStack.length > MAX_UNDO) undoStack.shift();
-  } catch(e){}
-}
-
-function undo() {
-  if (!undoStack.length) { toast("Nothing to undo"); return; }
-  try {
-    S = JSON.parse(undoStack.pop());
-    save();
-    refreshAll();
-    toast("Undone");
-  } catch(e){ toast("Undo failed"); }
-}
-
-function getClass(id) {
-  return S.classes.find(function(c){ return c.id === id; });
-}
-
-function cur() {
-  return getClass(S.current);
-}
-
-function $(id){ return document.getElementById(id); }
-function P2(n){ return String(n).padStart(2,"0"); }
-function iso(d){ return d.getFullYear()+"-"+P2(d.getMonth()+1)+"-"+P2(d.getDate()); }
-function pd(s){ var p=s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
-function addDays(s,n){ var d=pd(s); d.setDate(d.getDate()+n); return iso(d); }
-function mon(s){ // Monday of the week containing s (week starts Monday)
-  var d = pd(s);
-  var day = d.getDay(); // 0 Sun
-  var diff = (day + 6) % 7; // days since Monday
-  d.setDate(d.getDate() - diff);
-  return iso(d);
-}
-function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-
-var today = iso(new Date());
-var wk = mon(today);
-
-function isOff(d) {
-  var w = pd(d).getDay();
-  if (S.cfg.weekend.indexOf(w) !== -1) return true;
-  if (S.cfg.holidays.indexOf(d) !== -1) return true;
-  return false;
-}
-
-function getStatus(recDay, kidId) {
-  if (!recDay || !recDay[kidId]) return null;
-  var v = recDay[kidId];
-  if (typeof v === "string") return v;
-  return v.s || null;
-}
-
-function getNote(recDay, kidId) {
-  if (!recDay || !recDay[kidId]) return "";
-  var v = recDay[kidId];
-  if (typeof v === "object" && v.n) return v.n;
-  return "";
-}
-
-function setMark(cls, d, kidId, status, note) {
-  if (!cls.rec[d]) cls.rec[d] = {};
-  if (!status) {
-    delete cls.rec[d][kidId];
-  } else if (note) {
-    cls.rec[d][kidId] = {s: status, n: note};
-  } else {
-    cls.rec[d][kidId] = status;
-  }
-  if (!Object.keys(cls.rec[d]).length) delete cls.rec[d];
-}
-
-function cycle(cls, kidId, d) {
-  var curS = getStatus(cls.rec[d], kidId);
-  var i = ORD.indexOf(curS);
-  var next = (i === ORD.length - 1) ? null : ORD[i + 1];
-  var note = getNote(cls.rec[d], kidId);
-  setMark(cls, d, kidId, next, next ? note : "");
-}
-
-function cnt(cls, kidId, from, to) {
-  var c = {P:0,L:0,A:0,S:0,T:0};
-  for (var d in cls.rec) {
-    if (from && d < from) continue;
-    if (to && d > to) continue;
-    var v = getStatus(cls.rec[d], kidId);
-    if (v) c[v]++;
-  }
-  return c;
-}
-
-function rate(c) {
-  var m = c.P + c.L + c.A + c.S;
-  return m ? Math.round((c.P + c.L) / m * 100) : null;
-}
-
-function toast(msg) {
-  var t = $("toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  clearTimeout(t._tid);
-  t._tid = setTimeout(function(){ t.classList.remove("show"); }, 2200);
-}
-
-function download(filename, text, mime) {
-  var a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([text], {type: mime || "text/plain"}));
-  a.download = filename;
-  a.click();
-  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
-}
-
-/* ===================== RENDER HELPERS ===================== */
-function cell(cls, kidId, d) {
-  var st = getStatus(cls.rec[d], kidId);
-  var note = getNote(cls.rec[d], kidId);
-  var clsName = "b " + (st || "e") + (note ? " hasn" : "");
-  return '<button class="'+clsName+'" data-k="'+kidId+'" data-d="'+d+'">'+(st ? LB[st] : "—")+'</button>';
-}
-
-function wrender() {
-  var cls = cur();
-  if (!cls) return;
-  var q = ($("searchQ").value || "").trim().toLowerCase();
-  var kids = cls.kids.filter(function(k){
-    return !q || k.name.toLowerCase().indexOf(q) !== -1;
-  });
-
-  var ow = document.querySelector("#wt .wrap");
-  var sl = ow ? ow.scrollLeft : 0;
-  var sy = window.pageYOffset;
-  var fmt = {day:"numeric", month:"short"};
-
-  $("wl").textContent = pd(wk).toLocaleDateString("en", fmt) + " – " + pd(addDays(wk,6)).toLocaleDateString("en", {day:"numeric", month:"short", year:"numeric"});
-
-  if (!cls.kids.length) {
-    $("wt").innerHTML = '<div class="empty">No students yet. Tap “Edit list” to add your class.</div>';
-  } else if (!kids.length) {
-    $("wt").innerHTML = '<div class="empty">No students match your search.</div>';
-  } else {
-    var h = '<div class="wrap"><table class="w"><tr><th>Student</th>';
-    for (var i=0; i<7; i++) {
-      var d = addDays(wk, i);
-      var w = pd(d).getDay();
-      var off = isOff(d);
-      h += '<th class="'+(d===today?"t":"")+'">'+DN[w]+'<br>';
-      if (off) h += '<span class="mu">'+pd(d).getDate()+'</span>';
-      else h += '<button class="dh" data-all="'+d+'">'+pd(d).getDate()+'</button>';
-      h += '</th>';
-    }
-    h += '</tr>';
-
-    kids.forEach(function(k) {
-      h += '<tr><td>';
-      if (editing) {
-        h += '<button class="x" data-del="'+k.id+'" aria-label="Remove">✕</button>';
-        h += '<button class="arrow" data-up="'+k.id+'" title="Move up">↑</button>';
-        h += '<button class="arrow" data-down="'+k.id+'" title="Move down">↓</button>';
-      }
-      h += '<button class="nm" data-open="'+k.id+'">'+esc(k.name)+'</button></td>';
-      for (var i=0; i<7; i++) {
-        var d = addDays(wk, i);
-        if (isOff(d)) h += '<td class="off">off</td>';
-        else h += '<td>'+cell(cls, k.id, d)+'</td>';
-      }
-      h += '</tr>';
-    });
-    $("wt").innerHTML = h + '</table></div>';
-  }
-
-  var nw = document.querySelector("#wt .wrap");
-  if (nw) nw.scrollLeft = sl;
-  window.scrollTo(0, sy);
-
-  $("addbox").hidden = !editing;
-  $("bulkImportBox").hidden = !editing;
-  $("edit").textContent = editing ? "Done" : "Edit list";
-}
-
-function rrender() {
-  var cls = cur();
-  if (!cls) return;
-  var from = $("rFrom").value;
-  var to   = $("rTo").value;
-  var n = 0;
-  for (var d in cls.rec) {
-    if (from && d < from) continue;
-    if (to && d > to) continue;
-    n++;
-  }
-
-  if (!cls.kids.length || !n) {
-    $("reportBody").innerHTML = '<div class="empty">No attendance recorded in this period.</div>';
-    return;
-  }
-
-  var h = '<p class="mu">'+n+' school day'+(n>1?'s':'')+' with records</p>';
-  h += '<div class="wrap"><table class="w"><tr><th>Student</th><th>PRE</th><th>LATE</th><th>ABS</th><th>SICK</th><th>TRV</th><th>Rate</th></tr>';
-
-  cls.kids.forEach(function(k) {
-    var c = cnt(cls, k.id, from || null, to || null);
-    var r = rate(c);
-    var low = r !== null && r < 80;
-    h += '<tr><td>'+esc(k.name)+'</td><td>'+c.P+'</td><td>'+c.L+'</td><td>'+c.A+'</td><td>'+c.S+'</td><td>'+c.T+'</td>';
-    h += '<td class="'+(low?'low':'')+'"><b>'+(r===null?"–":r+"%")+'</b></td></tr>';
-  });
-  h += '</table></div>';
-  h += '<p class="mu">Rate = (Present + Late) ÷ (Present + Late + Absent + Sick). Travel is excluded. Rates under 80% are highlighted.</p>';
-  $("reportBody").innerHTML = h;
-}
-
-function mrender() {
-  var cls = cur();
-  if (!cls || !open) { $("ov").hidden = true; return; }
-  var k = cls.kids.find(function(x){ return x.id === open; });
-  if (!k) { $("ov").hidden = true; return; }
-
-  var st0 = $("md").scrollTop;
-  var y = +mo.slice(0,4), m = +mo.slice(5)-1;
-  var first = new Date(y, m, 1).getDay();
-  var nDays = new Date(y, m+1, 0).getDate();
-  var c = cnt(cls, k.id, mo+"-01", mo+"-31");
-  var r = rate(c);
-
-  var h = '<div class="mh"><h2>'+esc(k.name)+'</h2><button class="btn" data-close aria-label="Close">✕</button></div>';
-
-  // Student details
-  h += '<div class="fld">Student ID <input id="sid" value="'+esc(k.sid||'')+'" placeholder="Optional"></div>';
-  h += '<div class="fld">Phone <input id="sphone" value="'+esc(k.phone||'')+'" placeholder="Optional"></div>';
-  h += '<div class="fld">Notes <textarea id="snote" rows="2" placeholder="Optional notes about student">'+esc(k.note||'')+'</textarea></div>';
-  h += '<button class="btn sm pri" id="saveStu">Save details</button>';
-
-  h += '<div class="rate" style="margin-top:16px">Attendance this month<b>'+(r===null?"–":r+"%")+'</b></div>';
-  h += '<div class="stat-grid">';
-  h += '<div class="stat"><b>'+c.P+'</b><span>Present</span></div>';
-  h += '<div class="stat"><b>'+c.L+'</b><span>Late</span></div>';
-  h += '<div class="stat"><b>'+c.A+'</b><span>Absent</span></div>';
-  h += '<div class="stat"><b>'+c.S+'</b><span>Sick</span></div>';
-  h += '<div class="stat"><b>'+c.T+'</b><span>Travel</span></div>';
-  h += '<div class="stat"><b>'+(c.P+c.L+c.A+c.S+c.T)+'</b><span>Total</span></div>';
-  h += '</div>';
-
-  h += '<div class="nav"><button class="btn" data-mm="-1">‹</button><b>'+new Date(y,m,1).toLocaleDateString("en",{month:"long",year:"numeric"})+'</b><button class="btn" data-mm="1">›</button></div>';
-  h += '<div class="cal">';
-  DN.forEach(function(x){ h += '<div class="h">'+x+'</div>'; });
-  for (var i=0; i<first; i++) h += '<div></div>';
-  for (var i=1; i<=nDays; i++) {
-    var w = (first + i - 1) % 7;
-    var d = iso(new Date(y, m, i));
-    if (isOff(d)) h += '<div class="cd o">'+i+'<br><small>off</small></div>';
-    else h += '<div class="cd">'+i + cell(cls, k.id, d) + '</div>';
-  }
-  h += '</div><p class="mu">Tap any school day to mark or change it. White dot = has note.</p>';
-
-  // Recent notes
-  var notes = [];
-  for (var d in cls.rec) {
-    var note = getNote(cls.rec[d], k.id);
-    if (note) notes.push({d:d, note:note, st:getStatus(cls.rec[d], k.id)});
-  }
-  notes.sort(function(a,b){ return b.d.localeCompare(a.d); });
-  if (notes.length) {
-    h += '<h2 style="font-size:15px;margin:16px 0 8px">Notes</h2>';
-    notes.slice(0,12).forEach(function(n){
-      h += '<div class="mu" style="margin-bottom:6px"><b>'+n.d+'</b> ('+LB[n.st]+'): '+esc(n.note)+'</div>';
-    });
-  }
-
-  $("md").innerHTML = h;
-  $("md").scrollTop = st0;
-
-  // bind save
-  $("saveStu").onclick = function() {
-    pushUndo();
-    k.sid = $("sid").value.trim();
-    k.phone = $("sphone").value.trim();
-    k.note = $("snote").value.trim();
-    save();
-    toast("Student details saved");
-  };
-}
-
-/* ===================== CLASS LIST ===================== */
-function classRender() {
-  var h = "";
-  S.classes.forEach(function(c) {
-    var active = c.id === S.current;
-    h += '<div class="list-item'+(active?' pri':'')+'" style="'+(active?'background:var(--ac);color:#fff;border-color:var(--ac)':'')+'">';
-    h += '<div class="nm" style="color:inherit">'+esc(c.name)+'<br><small style="opacity:.8">'+(c.kids.length)+' students</small></div>';
-    if (!active) h += '<button class="btn sm" data-switch="'+c.id+'">Switch</button>';
-    h += '<button class="btn sm" data-rename="'+c.id+'">Rename</button>';
-    if (S.classes.length > 1) h += '<button class="btn sm danger" data-delclass="'+c.id+'">Delete</button>';
-    h += '</div>';
-  });
-  $("classList").innerHTML = h || '<div class="empty">No classes</div>';
-  $("clsCount").textContent = S.classes.length + " class" + (S.classes.length!==1?"es":"");
-}
-
-/* ===================== SETTINGS RENDER ===================== */
-function srender() {
-  $("sn").value = S.cfg.school || "";
-  $("sth").value = S.cfg.theme || "auto";
-
-  // Weekend
-  var wb = $("weekendBox");
-  wb.innerHTML = "";
-  for (var i=0; i<7; i++) {
-    var checked = S.cfg.weekend.indexOf(i) !== -1;
-    var lab = document.createElement("label");
-    lab.className = "chip";
-    lab.innerHTML = '<input type="checkbox" data-w="'+i+'" '+(checked?"checked":"")+'> '+DN[i];
-    wb.appendChild(lab);
-  }
-
-  // Holidays
-  var hl = $("holList");
-  hl.innerHTML = "";
-  (S.cfg.holidays || []).slice().sort().forEach(function(d) {
-    var div = document.createElement("div");
-    div.className = "chip";
-    div.innerHTML = d + ' <button data-rmhol="'+d+'">✕</button>';
-    hl.appendChild(div);
-  });
-
-  $("rs").textContent = "Delete all data";
-  delete $("rs").dataset.arm;
-}
-
-function applyCfg() {
-  var t = S.cfg.theme;
-  var r = document.documentElement;
-  if (t === "light" || t === "dark") r.setAttribute("data-theme", t);
-  else r.removeAttribute("data-theme");
-
-  $("hs").textContent = S.cfg.school || "Attendance";
-  var cls = cur();
-  $("hc").textContent = cls ? cls.name : "";
-  $("ttl").textContent = cls ? cls.name : "Attendance";
-}
-
-function hrender() {
-  $("hd").textContent = new Date().toLocaleDateString("en", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
-}
-
-function refreshAll() {
-  applyCfg();
-  hrender();
-  if (!$("app").hidden) {
-    if (!$("v1").hidden) wrender();
-    else rrender();
-  }
-  if (!$("classes").hidden) classRender();
-  if (!$("set").hidden) srender();
-}
-
-/* ===================== NAVIGATION ===================== */
-function go(n) {
-  var map = {home:"home", attendance:"app", reports:"app", settings:"set", exit:"bye", classes:"classes"};
-  var id = map[n];
-  if (!id) return;
-  $("ov").hidden = true;
-  ["home","app","set","bye","classes"].forEach(function(s){ $(s).hidden = s !== id; });
-  if (n === "attendance") { tab(1); wrender(); }
-  if (n === "reports") {
-    tab(2);
-    // default range = this month
-    var now = new Date();
-    $("rFrom").value = now.getFullYear() + "-" + P2(now.getMonth()+1) + "-01";
-    $("rTo").value = today;
-    rrender();
-  }
-  if (n === "home") { hrender(); applyCfg(); classRender(); }
-  if (n === "settings") srender();
-  if (n === "classes") classRender();
+function hrender(){$("hd").textContent=new Date().toLocaleDateString("en",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+function srender(){$("rc").hidden=true;orender();$("sn").value=S.cfg.school||"";$("sc").value=S.cfg.cls||"";$("sth").value=S.cfg.theme||"auto";$("rs").textContent="Delete all data";delete $("rs").dataset.arm}
+function go(n){
+  var id={home:"home",attendance:"app",reports:"app",settings:"set",exit:"bye"}[n];
+  if(!id)return;
+  $("ov").hidden=true;$("ov2").hidden=true;
+  ["home","app","set","bye"].forEach(function(s){$(s).hidden=s!==id});
+  if(n==="attendance"){tab(1);wrender()}
+  if(n==="reports")tab(2);
+  if(n==="home")hrender();
+  if(n==="settings")srender();
   window.scrollTo(0,0);
 }
-
-function tab(n) {
-  $("v1").hidden = n !== 1;
-  $("v2").hidden = n !== 2;
-  $("t1").className = n===1 ? "on" : "";
-  $("t2").className = n===2 ? "on" : "";
-  if (n === 2) rrender();
+document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
+$("sn").oninput=function(){S.cfg.school=this.value;save();applyCfg()};
+$("sc").oninput=function(){S.cfg.cls=this.value;save();applyCfg()};
+$("sth").onchange=function(){S.cfg.theme=this.value;save();applyCfg()};
+$("rs").onclick=function(){
+  if(this.dataset.arm){S={kids:[],rec:{},cfg:{}};save();applyCfg();wrender();go("home")}
+  else{this.dataset.arm="1";this.textContent="Tap again to delete everything"}
+};
+var OFFORD=[6,0,1,2,3,4,5],dmDay=null,pending=null;
+function offs(){return S.cfg.off||[4,5]}
+function offType(d){if(offs().indexOf(pd(d).getDay())>=0)return "off";if(S.cfg.hol&&S.cfg.hol[d])return "hol";return ""}
+function ordered(){return S.cfg.sort==="az"?S.kids.slice().sort(function(a,b){return a.name.localeCompare(b.name)}):S.kids}
+function vis(){var t=$("q").value.trim().toLowerCase();return ordered().filter(function(k){return !t||k.name.toLowerCase().indexOf(t)>=0})}
+function toast(t){var e=$("toast");e.textContent=t;e.className="toast on";clearTimeout(toast.t);toast.t=setTimeout(function(){e.className="toast"},1600)}
+$("q").oninput=wrender;
+$("az").onclick=function(){S.cfg.sort=S.cfg.sort==="az"?"":"az";save();wrender()};
+function dmenu(d){
+  dmDay=d;var hol=offType(d)==="hol";
+  var h='<div class="mh"><h2>'+pd(d).toLocaleDateString("en",{weekday:"long",day:"numeric",month:"long"})+'</h2><button class="btn" data-x aria-label="Close">\u2715</button></div>';
+  if(!hol)h+='<button class="btn dmb" data-a="P">\u2705 Mark all present</button><button class="btn dmb" data-a="L">\ud83d\udd52 Mark all late</button><button class="btn dmb" data-a="A">\u274c Mark all absent</button><button class="btn dmb" data-a="C">\ud83e\uddf9 Clear this day</button>';
+  h+='<button class="btn dmb" data-a="H">'+(hol?"Remove holiday":"\ud83c\udfd6\ufe0f Mark as holiday (no school)")+'</button>';
+  $("md2").innerHTML=h;$("ov2").hidden=false;
 }
-
-/* ===================== EVENTS ===================== */
-document.addEventListener("click", function(e) {
-  var b = e.target.closest("[data-go]");
-  if (b) go(b.dataset.go);
+$("ov2").onclick=function(e){
+  if(e.target===this){this.hidden=true;return}
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.x!==undefined){this.hidden=true;return}
+  var a=b.dataset.a,d=dmDay;if(!a)return;
+  if(a==="C"&&!b.dataset.arm){b.dataset.arm="1";b.textContent="Tap again to clear this day";return}
+  if(a==="H"){S.cfg.hol=S.cfg.hol||{};if(S.cfg.hol[d])delete S.cfg.hol[d];else S.cfg.hol[d]=1}
+  else if(a==="C"){delete S.rec[d]}
+  else{var r=S.rec[d]=S.rec[d]||{};S.kids.forEach(function(k){r[k.id]=a})}
+  save();this.hidden=true;wrender();toast("Saved");
+};
+function orender(){$("offd").innerHTML=OFFORD.map(function(w){return '<button class="chip2'+(offs().indexOf(w)>=0?' on':'')+'" data-od="'+w+'">'+DN[w]+'</button>'}).join("")}
+$("offd").onclick=function(e){
+  var b=e.target.closest("button");if(!b)return;
+  var w=+b.dataset.od,a=offs().slice(),i=a.indexOf(w);
+  if(i>=0)a.splice(i,1);else{if(a.length>=6){toast("At least one school day is needed");return}a.push(w)}
+  S.cfg.off=a;save();orender();wrender();toast("Saved");
+};
+function cq(s){s=String(s);if(/^[=+\-@]/.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+function csv(){
+  var days=Object.keys(S.rec).filter(function(d){return !offType(d)}).sort();
+  var rows=[["Student"].concat(days,["Present","Late","Absent","Sick","Travel","Rate %"])];
+  ordered().forEach(function(k){var c=cnt(k.id),r=rate(c);
+    rows.push([k.name].concat(days.map(function(d){var v=(S.rec[d]||{})[k.id];return v?LB[v]:""}),[c.P,c.L,c.A,c.S,c.T,r===null?"":r]))});
+  return "\ufeff"+rows.map(function(r){return r.map(cq).join(",")}).join("\r\n");
+}
+function dl(name,text,type){
+  var u=URL.createObjectURL(new Blob([text],{type:type})),a=document.createElement("a");
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(u)},4000);
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-ex]");if(!b)return;
+  if(!S.kids.length){toast("Nothing to export yet");return}
+  var t=iso(new Date());
+  if(b.dataset.ex==="csv")dl("attendance-"+t+".csv",csv(),"text/csv;charset=utf-8");
+  else dl("attendance-backup-"+t+".json",JSON.stringify({app:"attendance",version:1,exported:new Date().toISOString(),data:S},null,1),"application/json");
+  toast("File created");
 });
-
-// Tabs
-$("t1").onclick = function(){ tab(1); };
-$("t2").onclick = function(){ tab(2); };
-
-// Week nav
-$("wp").onclick = function(){ wk = addDays(wk, -7); wrender(); };
-$("wn").onclick = function(){ wk = addDays(wk, 7); wrender(); };
-$("tw").onclick = function(){ wk = mon(today); wrender(); };
-
-// Edit toggle
-$("edit").onclick = function(){ editing = !editing; wrender(); };
-
-// Search
-$("searchQ").oninput = function(){ wrender(); };
-
-// Add single student
-function addKid() {
-  var n = $("nm").value.trim();
-  if (!n) return;
-  pushUndo();
-  var cls = cur();
-  cls.kids.push({id: "k"+Date.now()+Math.floor(Math.random()*99), name: n});
-  $("nm").value = "";
-  save();
-  wrender();
-  $("nm").focus();
-  toast("Added " + n);
+function clean(o){
+  if(!o||typeof o!=="object")return null;
+  if(o.app==="attendance"&&o.data)o=o.data;
+  if(!Array.isArray(o.kids)||(o.rec&&typeof o.rec!=="object"))return null;
+  var kids=[],seen={},rec={},c=o.cfg||{},cfg={},re=/^\d{4}-\d\d-\d\d$/;
+  o.kids.forEach(function(k){if(k&&typeof k.name==="string"&&k.name.trim()){var id=String(k.id||"k"+kids.length);if(seen[id])id+="x"+kids.length;seen[id]=1;kids.push({id:id,name:k.name.trim().slice(0,60)})}});
+  Object.keys(o.rec||{}).forEach(function(d){
+    if(!re.test(d)||!o.rec[d]||typeof o.rec[d]!=="object")return;
+    var r={};Object.keys(o.rec[d]).forEach(function(id){if(seen[id]&&ORD.indexOf(o.rec[d][id])>=0)r[id]=o.rec[d][id]});
+    if(Object.keys(r).length)rec[d]=r});
+  cfg.school=String(c.school||"").slice(0,60);cfg.cls=String(c.cls||"").slice(0,40);
+  cfg.theme=(c.theme==="light"||c.theme==="dark")?c.theme:"auto";cfg.sort=c.sort==="az"?"az":"";
+  cfg.off=Array.isArray(c.off)?c.off.filter(function(n){return n===Math.floor(n)&&n>=0&&n<=6}).slice(0,6):[4,5];
+  cfg.hol={};if(c.hol&&typeof c.hol==="object")Object.keys(c.hol).forEach(function(d){if(re.test(d))cfg.hol[d]=1});
+  return{kids:kids,rec:rec,cfg:cfg};
 }
-$("addb").onclick = addKid;
-$("nm").onkeydown = function(e){ if (e.key === "Enter") addKid(); };
-
-// Bulk add
-$("bulkAddBtn").onclick = function() {
-  var lines = $("bulkText").value.split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean);
-  if (!lines.length) return;
-  pushUndo();
-  var cls = cur();
-  lines.forEach(function(name) {
-    cls.kids.push({id: "k"+Date.now()+Math.floor(Math.random()*999), name: name});
-  });
-  $("bulkText").value = "";
-  save();
-  wrender();
-  toast("Added " + lines.length + " students");
-};
-
-// Week table clicks
-$("wt").onclick = function(e) {
-  var b = e.target.closest("button");
-  if (!b) return;
-  var cls = cur();
-
-  // Cycle status
-  if (b.dataset.k) {
-    pushUndo();
-    cycle(cls, b.dataset.k, b.dataset.d);
-    save();
-    wrender();
-    return;
-  }
-
-  // Bulk day menu
-  if (b.dataset.all) {
-    var d = b.dataset.all;
-    openBulkMenu(d);
-    return;
-  }
-
-  // Open student
-  if (b.dataset.open) {
-    open = b.dataset.open;
-    mo = today.slice(0,7);
-    $("ov").hidden = false;
-    mrender();
-    return;
-  }
-
-  // Delete student (two-step)
-  if (b.dataset.del) {
-    if (b.dataset.arm) {
-      pushUndo();
-      cls.kids = cls.kids.filter(function(x){ return x.id !== b.dataset.del; });
-      // clean records
-      for (var d in cls.rec) {
-        delete cls.rec[d][b.dataset.del];
-        if (!Object.keys(cls.rec[d]).length) delete cls.rec[d];
-      }
-      save();
-      wrender();
-      toast("Student removed");
-    } else {
-      b.dataset.arm = "1";
-      b.textContent = "Remove?";
-      b.style.fontSize = "13px";
-    }
-    return;
-  }
-
-  // Reorder
-  if (b.dataset.up || b.dataset.down) {
-    var id = b.dataset.up || b.dataset.down;
-    var idx = cls.kids.findIndex(function(k){ return k.id === id; });
-    if (idx < 0) return;
-    var swap = b.dataset.up ? idx-1 : idx+1;
-    if (swap < 0 || swap >= cls.kids.length) return;
-    pushUndo();
-    var tmp = cls.kids[idx];
-    cls.kids[idx] = cls.kids[swap];
-    cls.kids[swap] = tmp;
-    save();
-    wrender();
-  }
-};
-
-function openBulkMenu(d) {
-  var html = '<div class="mh"><h2>Mark all · '+d+'</h2><button class="btn" data-close>✕</button></div>';
-  html += '<div class="bulk">';
-  html += '<button class="btn pri" data-bulk="P" data-d="'+d+'">Present</button>';
-  html += '<button class="btn" data-bulk="L" data-d="'+d+'">Late</button>';
-  html += '<button class="btn" data-bulk="A" data-d="'+d+'">Absent</button>';
-  html += '<button class="btn" data-bulk="S" data-d="'+d+'">Sick</button>';
-  html += '<button class="btn" data-bulk="T" data-d="'+d+'">Travel</button>';
-  html += '<button class="btn warn" data-bulk="clear" data-d="'+d+'">Clear day</button>';
-  html += '</div>';
-  html += '<p class="mu">This only affects students who currently have no mark (except Clear).</p>';
-  $("md").innerHTML = html;
-  $("ov").hidden = false;
-}
-
-// Modal clicks
-$("ov").onclick = function(e) {
-  if (e.target === this) { this.hidden = true; return; }
-  var b = e.target.closest("button");
-  if (!b) return;
-  var cls = cur();
-
-  if (b.dataset.close !== undefined) { $("ov").hidden = true; return; }
-
-  // Month nav
-  if (b.dataset.mm) {
-    var y = +mo.slice(0,4), m = +mo.slice(5)-1;
-    mo = iso(new Date(y, m + (+b.dataset.mm), 1)).slice(0,7);
-    mrender();
-    return;
-  }
-
-  // Cycle in monthly view
-  if (b.dataset.k) {
-    pushUndo();
-    cycle(cls, b.dataset.k, b.dataset.d);
-    save();
-    mrender();
-    wrender();
-    return;
-  }
-
-  // Bulk action
-  if (b.dataset.bulk) {
-    pushUndo();
-    var d = b.dataset.d;
-    var action = b.dataset.bulk;
-    if (action === "clear") {
-      delete cls.rec[d];
-    } else {
-      if (!cls.rec[d]) cls.rec[d] = {};
-      cls.kids.forEach(function(k) {
-        if (!cls.rec[d][k.id]) cls.rec[d][k.id] = action;
-      });
-    }
-    save();
-    $("ov").hidden = true;
-    wrender();
-    toast(action === "clear" ? "Day cleared" : "Marked all " + LB[action]);
-    return;
-  }
-};
-
-// Note editing: long-press or double-tap could be nice, but for simplicity we add note via a small prompt when cycling? 
-// Better: after cycling we could offer note, but to keep UI clean we add a dedicated way.
-// For now, in monthly view or by holding, but simplest: add a small "note" button in future.
-// Quick solution: when user double-clicks a cell we prompt for note.
-// Implemented via a simple prompt on right-click / long context for now, or separate.
-
-// Double-click / context for note
-document.addEventListener("contextmenu", function(e) {
-  var b = e.target.closest("button.b[data-k]");
-  if (!b) return;
-  e.preventDefault();
-  var kidId = b.dataset.k, d = b.dataset.d;
-  var cls = cur();
-  var curNote = getNote(cls.rec[d], kidId);
-  var st = getStatus(cls.rec[d], kidId);
-  if (!st) { toast("Mark a status first"); return; }
-  var note = prompt("Note for this day (leave empty to clear):", curNote || "");
-  if (note === null) return;
-  pushUndo();
-  setMark(cls, d, kidId, st, note.trim());
-  save();
-  wrender();
-  if (!$("ov").hidden) mrender();
-  toast(note.trim() ? "Note saved" : "Note cleared");
-});
-
-// Undo
-$("undoBtn").onclick = undo;
-
-// Report controls
-$("rThisMonth").onclick = function() {
-  var now = new Date();
-  $("rFrom").value = now.getFullYear()+"-"+P2(now.getMonth()+1)+"-01";
-  $("rTo").value = today;
-  rrender();
-};
-$("rAll").onclick = function() {
-  $("rFrom").value = "";
-  $("rTo").value = "";
-  rrender();
-};
-$("rApply").onclick = rrender;
-
-// Settings bindings
-$("sn").oninput = function(){ S.cfg.school = this.value; save(); applyCfg(); };
-$("sth").onchange = function(){ S.cfg.theme = this.value; save(); applyCfg(); };
-
-$("weekendBox").onclick = function(e) {
-  var cb = e.target.closest("input[data-w]");
-  if (!cb) return;
-  pushUndo();
-  var w = +cb.dataset.w;
-  var idx = S.cfg.weekend.indexOf(w);
-  if (cb.checked && idx === -1) S.cfg.weekend.push(w);
-  if (!cb.checked && idx !== -1) S.cfg.weekend.splice(idx,1);
-  S.cfg.weekend.sort();
-  save();
-  if (!$("v1").hidden) wrender();
-};
-
-$("addHol").onclick = function() {
-  var d = $("holDate").value;
-  if (!d) return;
-  if (S.cfg.holidays.indexOf(d) !== -1) { toast("Already added"); return; }
-  pushUndo();
-  S.cfg.holidays.push(d);
-  S.cfg.holidays.sort();
-  save();
-  srender();
-  toast("Holiday added");
-};
-
-$("holList").onclick = function(e) {
-  var b = e.target.closest("[data-rmhol]");
-  if (!b) return;
-  pushUndo();
-  S.cfg.holidays = S.cfg.holidays.filter(function(x){ return x !== b.dataset.rmhol; });
-  save();
-  srender();
-};
-
-// Backup / Restore / Export
-$("btnBackup").onclick = function() {
-  var name = (S.cfg.school || "attendance") + "-" + today + ".json";
-  download(name, JSON.stringify(S, null, 2), "application/json");
-  toast("Backup downloaded");
-};
-
-$("btnRestore").onclick = function(){ $("restoreFile").click(); };
-$("restoreFile").onchange = function() {
-  var f = this.files[0];
-  if (!f) return;
-  var reader = new FileReader();
-  reader.onload = function() {
-    try {
-      var data = JSON.parse(reader.result);
-      if (!data.classes && !data.kids) throw new Error("Invalid file");
-      pushUndo();
-      // accept both old and new
-      if (!data.v || data.v < 2) {
-        var cls = defaultClass();
-        cls.name = (data.cfg && data.cfg.cls) || "Restored Class";
-        cls.kids = data.kids || [];
-        cls.rec = data.rec || {};
-        S = {v:2, classes:[cls], current:cls.id, cfg: Object.assign({school:"",theme:"auto",weekend:[4,5],holidays:[]}, data.cfg||{})};
-      } else {
-        S = data;
-      }
-      save();
-      refreshAll();
-      go("home");
-      toast("Data restored");
-    } catch(err) {
-      toast("Invalid backup file");
-    }
+$("rsb").onclick=function(){$("rf").click()};
+$("rf").onchange=function(){
+  var f=this.files[0];this.value="";if(!f)return;
+  var fr=new FileReader();
+  fr.onload=function(){
+    var o=null;try{o=clean(JSON.parse(fr.result))}catch(e){}
+    if(!o){toast("That file is not a valid backup");return}
+    pending=o;$("rt").textContent="Found "+o.kids.length+" students and "+Object.keys(o.rec).length+" recorded days. Replace the data on this device with it?";$("rc").hidden=false;
   };
-  reader.readAsText(f);
-  this.value = "";
+  fr.readAsText(f);
 };
-
-$("btnExportCsv").onclick = function() {
-  var cls = cur();
-  if (!cls || !cls.kids.length) { toast("No data"); return; }
-  // Build a simple matrix: Date, then one column per student
-  var dates = Object.keys(cls.rec).sort();
-  if (!dates.length) { toast("No attendance records"); return; }
-  var header = ["Date"].concat(cls.kids.map(function(k){ return k.name; }));
-  var rows = [header];
-  dates.forEach(function(d) {
-    var row = [d];
-    cls.kids.forEach(function(k) {
-      row.push(getStatus(cls.rec[d], k.id) || "");
-    });
-    rows.push(row);
-  });
-  var csv = rows.map(function(r){
-    return r.map(function(c){ return '"' + String(c).replace(/"/g,'""') + '"'; }).join(",");
-  }).join("\n");
-  download((cls.name||"class") + "-attendance-" + today + ".csv", csv, "text/csv");
-  toast("CSV exported");
-};
-
-// Delete all
-$("rs").onclick = function() {
-  if (this.dataset.arm) {
-    pushUndo();
-    var c = defaultClass();
-    S = {v:2, classes:[c], current:c.id, cfg:{school:"", theme:"auto", weekend:[4,5], holidays:[]}};
-    save();
-    refreshAll();
-    go("home");
-    toast("All data deleted");
-  } else {
-    this.dataset.arm = "1";
-    this.textContent = "Tap again to confirm delete";
-  }
-};
-
-// Classes management
-$("addClassBtn").onclick = function() {
-  var name = $("newClassName").value.trim();
-  if (!name) return;
-  pushUndo();
-  var nc = defaultClass();
-  nc.name = name;
-  S.classes.push(nc);
-  S.current = nc.id;
-  $("newClassName").value = "";
-  save();
-  classRender();
-  applyCfg();
-  toast("Class created");
-};
-
-$("classList").onclick = function(e) {
-  var b = e.target.closest("button");
-  if (!b) return;
-
-  if (b.dataset.switch) {
-    S.current = b.dataset.switch;
-    save();
-    applyCfg();
-    classRender();
-    toast("Switched class");
-    return;
-  }
-  if (b.dataset.rename) {
-    var cls = getClass(b.dataset.rename);
-    if (!cls) return;
-    var name = prompt("New name for class:", cls.name);
-    if (!name || !name.trim()) return;
-    pushUndo();
-    cls.name = name.trim();
-    save();
-    classRender();
-    applyCfg();
-    return;
-  }
-  if (b.dataset.delclass) {
-    if (S.classes.length <= 1) { toast("Cannot delete the only class"); return; }
-    if (!confirm("Delete this class and all its attendance data?")) return;
-    pushUndo();
-    S.classes = S.classes.filter(function(c){ return c.id !== b.dataset.delclass; });
-    if (S.current === b.dataset.delclass) S.current = S.classes[0].id;
-    save();
-    classRender();
-    applyCfg();
-    toast("Class deleted");
-  }
-};
-
-/* ===================== INIT ===================== */
-load();
-applyCfg();
-hrender();
-wrender();
-
-if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
-  addEventListener("load", function() {
-    navigator.serviceWorker.register("./sw.js").catch(function(){});
-  });
-}
-</script>
-</body>
-</html>
+$("ry").onclick=function(){if(!pending)return;S=pending;pending=null;save();applyCfg();srender();wrender();toast("Backup restored")};
+$("rn").onclick=function(){pending=null;$("rc").hidden=true};
+applyCfg();hrender();wrender();
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})})}
+</script></body></html>
