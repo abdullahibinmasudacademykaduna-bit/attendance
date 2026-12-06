@@ -73,6 +73,8 @@ td.off{color:var(--mu);font-size:11px;background:rgba(128,128,128,.07)}
 .chip2.on{background:var(--ac);border-color:var(--ac);color:#fff}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90%;text-align:center}
 .toast.on{opacity:1}
+.two{display:flex;flex-direction:column;gap:3px}.two .b{min-width:52px;padding:5px 0}
+.b small{font-size:8px;font-weight:600;opacity:.85;margin-right:2px}
 @media print{.sr,.row2,.top .btn,.tabs,.nav .btn,.add,#acts,.x,.dh{display:none!important}body{background:#fff;color:#000}.b{border:1px solid #888;color:#000!important;background:#fff!important}}
 </style></head>
 <body><main>
@@ -88,6 +90,7 @@ td.off{color:var(--mu);font-size:11px;background:rgba(128,128,128,.07)}
 <label class="fld">Class<input id="sc" maxlength="40" placeholder="e.g. Class 3A"></label>
 <label class="fld">Appearance<select id="sth"><option value="auto">Automatic</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
 <div class="fld">Weekly off days (highlighted days are off)<div class="chips2" id="offd"></div></div>
+<div class="fld">Days with morning and evening sessions<div class="chips2" id="twod"></div></div>
 <p class="mu">For a single holiday, tap the day number on the attendance screen. Off days and holidays are left out of the rates.</p>
 <div class="fld" style="margin-bottom:0">Backup and export</div>
 <div class="row2"><button class="btn" data-ex="json">Backup (JSON)</button><button class="btn" data-ex="csv">Export CSV</button><button class="btn" id="rsb">Restore backup</button></div>
@@ -104,7 +107,7 @@ td.off{color:var(--mu);font-size:11px;background:rgba(128,128,128,.07)}
   <div class="sr"><input id="q" type="search" placeholder="Search students" maxlength="60"><button class="btn" id="az"></button></div>
   <div id="wt"></div>
   <div class="lg"><span><i style="background:var(--P)"></i>Present</span><span><i style="background:var(--L)"></i>Late</span><span><i style="background:var(--A)"></i>Absent</span><span><i style="background:var(--S)"></i>Sick</span><span><i style="background:var(--T)"></i>Travel</span></div>
-  <p class="mu">Tap any school day to mark or change it. Tap a day number for options (mark everyone, holiday, clear). Tap a name for the monthly calendar.</p>
+  <p class="mu">Tap any school day to mark or change it. Tap a day number for options (mark everyone, holiday, clear). Days with two sessions show AM and PM. Tap a name for the monthly calendar.</p>
   <div id="acts" style="display:flex;gap:8px"><button class="btn" id="tw" style="flex:1">This week</button><button class="btn" id="edit" style="flex:1">Edit list</button></div>
   <div class="add" id="addbox" hidden><input id="nm" placeholder="Child’s name" maxlength="60"><button class="btn pri" id="addb">Add</button></div>
 </div>
@@ -128,15 +131,16 @@ function add(s,n){var d=pd(s);d.setDate(d.getDate()+n);return iso(d)}
 function mon(s){var d=pd(s);d.setDate(d.getDate()-((d.getDay()+1)%7));return iso(d)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var today=iso(new Date()),wk=mon(today),mo=today.slice(0,7);
-function cyc(id,d){
-  var r=S.rec[d]=S.rec[d]||{},i=ORD.indexOf(r[id]);
-  if(i===ORD.length-1)delete r[id];else r[id]=ORD[i+1];
+function cyc(id,d,s){
+  var key=s==="e"?id+"|e":id,r=S.rec[d]=S.rec[d]||{},i=ORD.indexOf(r[key]);
+  if(i===ORD.length-1)delete r[key];else r[key]=ORD[i+1];
   if(!Object.keys(r).length)delete S.rec[d];
   save();
 }
-function cnt(id,pre){var c={P:0,L:0,A:0,S:0,T:0};for(var d in S.rec){if(pre&&d.indexOf(pre)!==0)continue;if(offType(d))continue;var v=S.rec[d][id];if(v)c[v]++}return c}
+function cnt(id,pre){var c={P:0,L:0,A:0,S:0,T:0};for(var d in S.rec){if(pre&&d.indexOf(pre)!==0)continue;if(offType(d))continue;var v=S.rec[d][id],v2=isTwo(d)?S.rec[d][id+"|e"]:"";if(v)c[v]++;if(v2)c[v2]++}return c}
 function rate(c){var m=c.P+c.L+c.A+c.S;return m?Math.round((c.P+c.L)/m*100):null}
-function cell(id,d){var c=(S.rec[d]||{})[id];return '<button class="b '+(c||"e")+'" data-k="'+id+'" data-d="'+d+'">'+(c?LB[c]:"—")+'</button>'}
+function btn(id,d,s){var key=s==="e"?id+"|e":id,c=(S.rec[d]||{})[key];return '<button class="b '+(c||"e")+'" data-k="'+id+'" data-d="'+d+'"'+(s==="e"?' data-s="e"':'')+'>'+(isTwo(d)?'<small>'+(s==="e"?"PM":"AM")+'</small> ':'')+(c?LB[c]:"—")+'</button>'}
+function cell(id,d){return isTwo(d)?'<div class="two">'+btn(id,d,"m")+btn(id,d,"e")+'</div>':btn(id,d,"m")}
 function wrender(){
   var ow=document.querySelector("#wt .wrap"),sl=ow?ow.scrollLeft:0,sy=window.pageYOffset,fmt={day:"numeric",month:"short"};
   $("wl").textContent=pd(wk).toLocaleDateString("en",fmt)+" – "+pd(add(wk,6)).toLocaleDateString("en",{day:"numeric",month:"short",year:"numeric"});
@@ -163,7 +167,7 @@ function rrender(){
   var h='<p class="mu">'+n+' school day'+(n>1?'s':'')+' recorded</p><div class="wrap"><table class="w"><tr><th>Student</th><th>PRE</th><th>LATE</th><th>ABS</th><th>SICK</th><th>TRV</th><th>Rate</th></tr>';
   ordered().forEach(function(k){var c=cnt(k.id),r=rate(c);
     h+='<tr><td>'+esc(k.name)+'</td><td>'+c.P+'</td><td>'+c.L+'</td><td>'+c.A+'</td><td>'+c.S+'</td><td>'+c.T+'</td><td><b>'+(r===null?"–":r+"%")+'</b></td></tr>'});
-  $("v2").innerHTML=h+'</table></div><p class="mu">Rate = present and late out of all marked days. Travel days, off days and holidays are left out.</p><div class="row2"><button class="btn" data-ex="csv">Export CSV</button><button class="btn" data-ex="json">Backup (JSON)</button></div>';
+  $("v2").innerHTML=h+'</table></div><p class="mu">Rate = present and late out of all marked days. Travel days, off days and holidays are left out. Days with two sessions count each session.</p><div class="row2"><button class="btn" data-ex="csv">Export CSV</button><button class="btn" data-ex="json">Backup (JSON)</button></div>';
 }
 function mrender(){
   var st0=$("md").scrollTop,k=S.kids.find(function(x){return x.id===open});
@@ -187,7 +191,7 @@ function addKid(){var n=$("nm").value.trim();if(!n)return;S.kids.push({id:"k"+Da
 $("addb").onclick=addKid;$("nm").onkeydown=function(e){if(e.key==="Enter")addKid()};
 $("wt").onclick=function(e){
   var b=e.target.closest("button");if(!b)return;
-  if(b.dataset.k){cyc(b.dataset.k,b.dataset.d);wrender();return}
+  if(b.dataset.k){cyc(b.dataset.k,b.dataset.d,b.dataset.s);wrender();return}
   if(b.dataset.day){dmenu(b.dataset.day);return}
   if(b.dataset.open){open=b.dataset.open;mo=today.slice(0,7);$("ov").hidden=false;mrender();return}
   if(b.dataset.del){
@@ -200,7 +204,7 @@ $("ov").onclick=function(e){
   var b=e.target.closest("button");if(!b)return;
   if(b.dataset.close!==undefined){$("ov").hidden=true;return}
   if(b.dataset.mm){var y=+mo.slice(0,4),m=+mo.slice(5)-1;mo=iso(new Date(y,m+(+b.dataset.mm),1)).slice(0,7);mrender();return}
-  if(b.dataset.k){cyc(b.dataset.k,b.dataset.d);mrender();wrender()}
+  if(b.dataset.k){cyc(b.dataset.k,b.dataset.d,b.dataset.s);mrender();wrender()}
 };
 function applyCfg(){
   var t=S.cfg.theme,r=document.documentElement;
@@ -228,7 +232,7 @@ $("rs").onclick=function(){
   if(this.dataset.arm){S={kids:[],rec:{},cfg:{}};save();applyCfg();wrender();go("home")}
   else{this.dataset.arm="1";this.textContent="Tap again to delete everything"}
 };
-var OFFORD=[6,0,1,2,3,4,5],dmDay=null,pending=null;
+var OFFORD=[6,0,1,2,3,4,5],dmDay=null,dmSess="m",pending=null;
 function offs(){return S.cfg.off||[4,5]}
 function offType(d){if(offs().indexOf(pd(d).getDay())>=0)return "off";if(S.cfg.hol&&S.cfg.hol[d])return "hol";return ""}
 function ordered(){return S.cfg.sort==="az"?S.kids.slice().sort(function(a,b){return a.name.localeCompare(b.name)}):S.kids}
@@ -236,9 +240,11 @@ function vis(){var t=$("q").value.trim().toLowerCase();return ordered().filter(f
 function toast(t){var e=$("toast");e.textContent=t;e.className="toast on";clearTimeout(toast.t);toast.t=setTimeout(function(){e.className="toast"},1600)}
 $("q").oninput=wrender;
 $("az").onclick=function(){S.cfg.sort=S.cfg.sort==="az"?"":"az";save();wrender()};
+function sk(id){return dmSess==="m"?[id]:dmSess==="e"?[id+"|e"]:[id,id+"|e"]}
 function dmenu(d){
-  dmDay=d;var hol=offType(d)==="hol";
+  dmDay=d;dmSess=isTwo(d)?"b":"m";var hol=offType(d)==="hol";
   var h='<div class="mh"><h2>'+pd(d).toLocaleDateString("en",{weekday:"long",day:"numeric",month:"long"})+'</h2><button class="btn" data-x aria-label="Close">\u2715</button></div>';
+  if(!hol&&isTwo(d))h+='<div class="chips2" style="margin:0 0 12px"><button class="chip2 on" data-ss="b">Both sessions</button><button class="chip2" data-ss="m">Morning</button><button class="chip2" data-ss="e">Evening</button></div>';
   if(!hol)h+='<button class="btn dmb" data-a="P">\u2705 Mark all present</button><button class="btn dmb" data-a="L">\ud83d\udd52 Mark all late</button><button class="btn dmb" data-a="A">\u274c Mark all absent</button><button class="btn dmb" data-a="C">\ud83e\uddf9 Clear this day</button>';
   h+='<button class="btn dmb" data-a="H">'+(hol?"Remove holiday":"\ud83c\udfd6\ufe0f Mark as holiday (no school)")+'</button>';
   $("md2").innerHTML=h;$("ov2").hidden=false;
@@ -247,14 +253,19 @@ $("ov2").onclick=function(e){
   if(e.target===this){this.hidden=true;return}
   var b=e.target.closest("button");if(!b)return;
   if(b.dataset.x!==undefined){this.hidden=true;return}
+  if(b.dataset.ss){dmSess=b.dataset.ss;[].forEach.call(this.querySelectorAll("[data-ss]"),function(x){x.className="chip2"+(x.dataset.ss===dmSess?" on":"")});return}
   var a=b.dataset.a,d=dmDay;if(!a)return;
   if(a==="C"&&!b.dataset.arm){b.dataset.arm="1";b.textContent="Tap again to clear this day";return}
   if(a==="H"){S.cfg.hol=S.cfg.hol||{};if(S.cfg.hol[d])delete S.cfg.hol[d];else S.cfg.hol[d]=1}
-  else if(a==="C"){delete S.rec[d]}
-  else{var r=S.rec[d]=S.rec[d]||{};S.kids.forEach(function(k){r[k.id]=a})}
+  else if(a==="C"){var cr=S.rec[d]||{};S.kids.forEach(function(k){sk(k.id).forEach(function(x){delete cr[x]})});if(!Object.keys(cr).length)delete S.rec[d]}
+  else{var r=S.rec[d]=S.rec[d]||{};S.kids.forEach(function(k){sk(k.id).forEach(function(x){r[x]=a})})}
   save();this.hidden=true;wrender();toast("Saved");
 };
-function orender(){$("offd").innerHTML=OFFORD.map(function(w){return '<button class="chip2'+(offs().indexOf(w)>=0?' on':'')+'" data-od="'+w+'">'+DN[w]+'</button>'}).join("")}
+function twos(){return S.cfg.two||[6,0]}
+function isTwo(d){return !offType(d)&&twos().indexOf(pd(d).getDay())>=0}
+function trender(){$("twod").innerHTML=OFFORD.map(function(w){return '<button class="chip2'+(twos().indexOf(w)>=0?' on':'')+'" data-td="'+w+'">'+DN[w]+'</button>'}).join("")}
+$("twod").onclick=function(e){var b=e.target.closest("button");if(!b)return;var w=+b.dataset.td,a=twos().slice(),i=a.indexOf(w);if(i>=0)a.splice(i,1);else a.push(w);S.cfg.two=a;save();trender();wrender();toast("Saved")};
+function orender(){trender();$("offd").innerHTML=OFFORD.map(function(w){return '<button class="chip2'+(offs().indexOf(w)>=0?' on':'')+'" data-od="'+w+'">'+DN[w]+'</button>'}).join("")}
 $("offd").onclick=function(e){
   var b=e.target.closest("button");if(!b)return;
   var w=+b.dataset.od,a=offs().slice(),i=a.indexOf(w);
@@ -264,9 +275,10 @@ $("offd").onclick=function(e){
 function cq(s){s=String(s);if(/^[=+\-@]/.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
 function csv(){
   var days=Object.keys(S.rec).filter(function(d){return !offType(d)}).sort();
-  var rows=[["Student"].concat(days,["Present","Late","Absent","Sick","Travel","Rate %"])];
+  var cols=[];days.forEach(function(d){if(isTwo(d))cols.push([d,"AM"],[d,"PM"]);else cols.push([d,""])});
+  var rows=[["Student"].concat(cols.map(function(c){return c[0]+(c[1]?" "+c[1]:"")}),["Present","Late","Absent","Sick","Travel","Rate %"])];
   ordered().forEach(function(k){var c=cnt(k.id),r=rate(c);
-    rows.push([k.name].concat(days.map(function(d){var v=(S.rec[d]||{})[k.id];return v?LB[v]:""}),[c.P,c.L,c.A,c.S,c.T,r===null?"":r]))});
+    rows.push([k.name].concat(cols.map(function(c){var v=(S.rec[c[0]]||{})[c[1]==="PM"?k.id+"|e":k.id];return v?LB[v]:""}),[c.P,c.L,c.A,c.S,c.T,r===null?"":r]))});
   return "\ufeff"+rows.map(function(r){return r.map(cq).join(",")}).join("\r\n");
 }
 function dl(name,text,type){
@@ -290,11 +302,12 @@ function clean(o){
   o.kids.forEach(function(k){if(k&&typeof k.name==="string"&&k.name.trim()){var id=String(k.id||"k"+kids.length);if(seen[id])id+="x"+kids.length;seen[id]=1;kids.push({id:id,name:k.name.trim().slice(0,60)})}});
   Object.keys(o.rec||{}).forEach(function(d){
     if(!re.test(d)||!o.rec[d]||typeof o.rec[d]!=="object")return;
-    var r={};Object.keys(o.rec[d]).forEach(function(id){if(seen[id]&&ORD.indexOf(o.rec[d][id])>=0)r[id]=o.rec[d][id]});
+    var r={};Object.keys(o.rec[d]).forEach(function(id){if(seen[id.replace(/\|e$/,"")]&&ORD.indexOf(o.rec[d][id])>=0)r[id]=o.rec[d][id]});
     if(Object.keys(r).length)rec[d]=r});
   cfg.school=String(c.school||"").slice(0,60);cfg.cls=String(c.cls||"").slice(0,40);
   cfg.theme=(c.theme==="light"||c.theme==="dark")?c.theme:"auto";cfg.sort=c.sort==="az"?"az":"";
   cfg.off=Array.isArray(c.off)?c.off.filter(function(n){return n===Math.floor(n)&&n>=0&&n<=6}).slice(0,6):[4,5];
+  cfg.two=Array.isArray(c.two)?c.two.filter(function(n){return n===Math.floor(n)&&n>=0&&n<=6}).slice(0,7):[6,0];
   cfg.hol={};if(c.hol&&typeof c.hol==="object")Object.keys(c.hol).forEach(function(d){if(re.test(d))cfg.hol[d]=1});
   return{kids:kids,rec:rec,cfg:cfg};
 }
